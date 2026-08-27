@@ -9,7 +9,7 @@ import webserver
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
 
-handler = logging.FileHandler(filename='discord.log', encoding='utf-8', mode='w')
+handler = logging.StreamHandler()
 intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
@@ -21,7 +21,8 @@ logged_messages = {}
 
 @bot.event
 async def on_ready():
-    print(f"Whats up, {bot.user.name}")
+    webserver.bot_status = "ok"
+    print(f"Whats up, {bot.user.name}", flush=True)
 
 @bot.event
 async def on_raw_message_delete(payload):
@@ -75,5 +76,12 @@ async def on_message(message):
 async def hello(ctx):
     await ctx.send(f"Hello {ctx.author.mention}! Thanks for confirming that I am online")
 
-webserver.keep_alive()
-bot.run(token, log_handler=handler, log_level=logging.DEBUG)
+def run_bot():
+    if not token:
+        webserver.bot_status = "missing DISCORD_TOKEN"
+        raise SystemExit("DISCORD_TOKEN is not set")
+    bot.run(token, log_handler=handler, log_level=logging.INFO)
+
+if __name__ == "__main__":
+    webserver.keep_alive()
+    run_bot()
