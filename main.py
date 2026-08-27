@@ -4,6 +4,7 @@ import logging
 from dotenv import load_dotenv
 import os
 import asyncio
+import webserver
 
 load_dotenv()
 token = os.getenv('DISCORD_TOKEN')
@@ -74,4 +75,5 @@ async def on_message(message):
 async def hello(ctx):
     await ctx.send(f"Hello {ctx.author.mention}! Thanks for confirming that I am online")
 
+webserver.keep_alive()
 bot.run(token, log_handler=handler, log_level=logging.DEBUG)
