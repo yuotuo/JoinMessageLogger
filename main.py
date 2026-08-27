@@ -20,7 +20,7 @@ logged_messages = {}
 
 @bot.event
 async def on_ready():
-    print(f"We are ready to go in, {bot.user.name}")
+    print(f"Whats up, {bot.user.name}")
 
 @bot.event
 async def on_raw_message_delete(payload):
@@ -72,6 +72,6 @@ async def on_message(message):
 
 @bot.command()
 async def hello(ctx):
-    await ctx.send(f"Hello {ctx.author.mention}!")
+    await ctx.send(f"Hello {ctx.author.mention}! Thanks for confirming that I am online")
 
 bot.run(token, log_handler=handler, log_level=logging.DEBUG)
