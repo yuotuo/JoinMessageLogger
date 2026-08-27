@@ -45,7 +45,7 @@ async def on_raw_message_delete(payload):
 
     content = cached["content"] or "*no text*"
     embed = discord.Embed(
-        title=f"{cached['username']} attempted to delete their join message.",
+        title=f"{cached['username']} attempted to delete their join message",
         description=content[:4096],
         colour=discord.Color.red(),
     )
@@ -66,7 +66,7 @@ async def on_message(message):
             "author": message.author.mention,
             "author_id": message.author.id,
             "username": message.author.display_name,
-            "content": f"{message.author.mention}, your presence has been logged.",
+            "content": f"{message.author.mention}, your presence has been logged. Welcome!",
         }
     await bot.process_commands(message)
 
