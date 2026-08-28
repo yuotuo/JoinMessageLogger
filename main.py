@@ -7,9 +7,7 @@ import asyncio
 import webserver
 
 load_dotenv()
-token = os.getenv('token')
-if token:
-    token = token.strip().strip('"').strip("'")
+token = os.getenv('DISCORD_TOKEN')
 
 handler = logging.StreamHandler()
 intents = discord.Intents.default()
@@ -80,8 +78,8 @@ async def hello(ctx):
 
 def run_bot():
     if not token:
-        webserver.bot_status = "missing token"
-        raise SystemExit("token is not set")
+        webserver.bot_status = "missing DISCORD_TOKEN"
+        raise SystemExit("DISCORD_TOKEN is not set")
     bot.run(token, log_handler=handler, log_level=logging.INFO)
 
 if __name__ == "__main__":
