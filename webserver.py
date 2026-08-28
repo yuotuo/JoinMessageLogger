@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, Response
 from threading import Thread
 import os
 import sys
@@ -9,7 +9,7 @@ bot_status = "not connected"
 
 @app.route("/")
 def home():
-    return f"Discord bot is {bot_status}"
+    return Response(f"Discord bot is {bot_status}", mimetype="text/plain")
 
 
 def run():
@@ -27,13 +27,13 @@ def _run_discord_bot():
     import main as bot_main
 
     if not bot_main.token:
-        bot_status = "missing DISCORD_TOKEN"
-        print("DISCORD_TOKEN is not set", flush=True)
+        bot_status = "missing token"
+        print("token is not set", flush=True)
         return
     try:
         bot_main.run_bot()
     except Exception as exc:
-        bot_status = f"error: {exc}"
+        bot_status = "error connecting to Discord"
         print(f"Discord bot failed: {exc}", flush=True)
         raise
 
